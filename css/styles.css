@@ -1,7 +1,7 @@
 /* =========================================================
-   WILLIAM G. HOFFMAN — CHRISTIAN DEVOTIONAL BOOKS
+   WILLIAM G. HOFFMAN — BOOKS & REFLECTIONS
    Shared stylesheet for index.html, books.html, about.html,
-   and the individual devotional book pages.
+   devotional book pages, and science fiction book pages.
 
    PORTFOLIO NOTE: Keep layout rules grouped by component.
    Reusing a class across pages reduces duplicated CSS.
@@ -11,6 +11,7 @@
    CSS custom properties make colors and spacing easy to update
    across the entire website from one place. */
 :root {
+  /* Warm Devotional Palette */
   --cream: #f5f1e8;
   --paper: #faf8f2;
   --sand: #ebe4d7;
@@ -19,9 +20,21 @@
   --muted: #555555;
   --gold: #d9bd87;
   --gold-dark: #766346;
+
+  /* Shared Dark & Footer Palette */
   --dark: #121720;
   --darkest: #0c1016;
   --light-text: #f4f1ea;
+
+  /* Science Fiction Palette */
+  --scifi-bg: #0f1722;
+  --scifi-surface: #162232;
+  --scifi-border: rgba(140, 194, 235, 0.22);
+  --scifi-accent: #8cc2eb;
+  --scifi-accent-bright: #b4d9f5;
+  --scifi-text: #eaf0f6;
+  --scifi-muted: #b6c4d4;
+
   --content-width: 1150px;
 }
 
@@ -90,7 +103,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px 28px;
+  gap: 14px 26px;
 }
 
 .main-nav a {
@@ -114,9 +127,9 @@ a:focus-visible {
   min-height: 580px;
   display: flex;
   align-items: center;
-  background-color: #25332d;
+  background-color: #1c2829;
   background-image:
-    linear-gradient(rgba(16, 25, 21, 0.7), rgba(16, 25, 21, 0.7)),
+    linear-gradient(rgba(14, 22, 24, 0.74), rgba(14, 22, 24, 0.78)),
     url('../images/hero/reflections-hero.webp');
   background-position: center;
   background-size: cover;
@@ -135,6 +148,7 @@ a:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.85rem;
+  color: var(--gold);
 }
 
 .hero h1 {
@@ -147,7 +161,7 @@ a:focus-visible {
 }
 
 .hero-text {
-  max-width: 650px;
+  max-width: 670px;
   margin: 0 0 32px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.1rem;
@@ -161,8 +175,7 @@ a:focus-visible {
 }
 
 /* 4. BUTTONS
-   A single filled button makes the hero's primary action obvious.
-   Other buttons share padding, typography, and hover behavior. */
+   Buttons share padding, typography, and hover behavior. */
 .button {
   display: inline-block;
   padding: 14px 26px;
@@ -174,6 +187,7 @@ a:focus-visible {
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
+    border-color 0.2s ease,
     transform 0.2s ease;
 }
 
@@ -206,6 +220,17 @@ a:focus-visible {
   color: #222;
 }
 
+.button-outline-dark {
+  background: transparent;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-dark);
+}
+
+.button-outline-dark:hover {
+  background: var(--gold-dark);
+  color: #fff;
+}
+
 .reflections-button,
 .amazon-button {
   background: var(--gold-dark);
@@ -228,6 +253,40 @@ a:focus-visible {
 .goodreads-button:hover {
   background: #fff;
   color: #111;
+}
+
+/* Sci-Fi buttons */
+.scifi-button {
+  background: var(--scifi-accent);
+  color: #0b141e;
+  border: 1px solid var(--scifi-accent);
+}
+
+.scifi-button:hover {
+  background: var(--scifi-accent-bright);
+  border-color: var(--scifi-accent-bright);
+  color: #0b141e;
+}
+
+.scifi-button-secondary {
+  background: transparent;
+  color: var(--scifi-text);
+  border: 1px solid rgba(140, 194, 235, 0.55);
+}
+
+.scifi-button-secondary:hover {
+  background: rgba(140, 194, 235, 0.14);
+  border-color: var(--scifi-accent-bright);
+  color: #fff;
+}
+
+.button-coming-soon {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.button-coming-soon:hover {
+  transform: none;
 }
 
 /* 5. HOMEPAGE DEVOTIONAL COLLECTION
@@ -347,7 +406,7 @@ a:focus-visible {
   border-color: #222;
 }
 
-/* Book Four placeholder: aspect-ratio gives it a cover shape even
+/* Book placeholder: aspect-ratio gives it a cover shape even
    before an image exists. Replace this div with an img later. */
 .book-cover-placeholder {
   width: 100%;
@@ -405,6 +464,141 @@ a:focus-visible {
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--muted);
+}
+
+/* 7. SCIENCE FICTION SHOWCASE
+   Deep-space palette creates a distinct visual atmosphere for
+   military sci-fi while staying cohesive with the site's dark footer. */
+.scifi-section {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(68, 125, 178, 0.18),
+      transparent 48%
+    ),
+    linear-gradient(180deg, var(--scifi-bg) 0%, #0b111a 100%);
+  color: var(--scifi-text);
+  padding: 100px 0 110px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.scifi-kicker {
+  margin: 0 0 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--scifi-accent);
+}
+
+.scifi-section .section-heading h2 {
+  color: #fff;
+}
+
+.scifi-section .section-intro {
+  color: var(--scifi-muted);
+}
+
+.scifi-feature {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 55px;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px;
+  background: var(--scifi-surface);
+  border: 1px solid var(--scifi-border);
+  border-radius: 6px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+}
+
+.scifi-feature-cover {
+  text-align: center;
+}
+
+.scifi-feature-cover a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.scifi-cover {
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scifi-feature-cover a:hover .scifi-cover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62);
+}
+
+.scifi-badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--scifi-border);
+  background: rgba(140, 194, 235, 0.1);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--scifi-accent-bright);
+}
+
+.scifi-feature-content h3 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  font-weight: normal;
+  color: #fff;
+}
+
+.scifi-series-label {
+  margin: 0 0 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--scifi-accent);
+}
+
+.scifi-tagline {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #fff;
+}
+
+.scifi-feature-content
+  p:not(.scifi-badge):not(.scifi-series-label):not(.scifi-tagline) {
+  margin: 0 0 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--scifi-muted);
+}
+
+.scifi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* Future-ready multi-book grid for when Books 2+ are added */
+.scifi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 48px 32px;
+  margin-top: 60px;
 }
 
 .about-page-image img {
@@ -525,6 +719,14 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.books-jump-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
 .books-faith-section {
   background: var(--cream);
   padding: 30px 0 100px;
@@ -548,12 +750,20 @@ a:focus-visible {
   font-weight: normal;
 }
 
-.books-group-heading p:not(.section-kicker) {
+.books-group-heading p:not(.section-kicker):not(.scifi-kicker) {
   margin: 0 auto;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
+}
+
+.scifi-section .books-group-heading h2 {
+  color: #fff;
+}
+
+.scifi-section .books-group-heading p:not(.scifi-kicker) {
+  color: var(--scifi-muted);
 }
 
 /* Retain the original class name so existing HTML needs no edits. */
@@ -580,9 +790,9 @@ a:focus-visible {
   margin-bottom: 24px;
 }
 
-/* 10. INDIVIDUAL DEVOTIONAL BOOK PAGES
-   These original class names are preserved because the existing
-   book detail pages were not part of the current HTML revisions. */
+/* 10. INDIVIDUAL BOOK PAGES (DEVOTIONAL & SCI-FI)
+   Original class names are preserved for existing devotional pages.
+   Adding .book-detail-scifi switches a detail page to the dark theme. */
 .book-detail-section {
   background: var(--cream);
   padding: 95px 0 105px;
@@ -629,7 +839,8 @@ a:focus-visible {
   color: #6a6258;
 }
 
-.book-detail-content p:not(.book-detail-series):not(.book-detail-subtitle) {
+.book-detail-content
+  p:not(.book-detail-series):not(.book-detail-subtitle):not(.scifi-tagline) {
   max-width: 650px;
   margin: 0 0 18px;
   font-family: Arial, Helvetica, sans-serif;
@@ -640,6 +851,47 @@ a:focus-visible {
 
 .amazon-button {
   margin-top: 12px;
+}
+
+.book-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* Dark Sci-Fi variation for individual sci-fi book pages */
+.book-detail-scifi {
+  background:
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(68, 125, 178, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(180deg, var(--scifi-bg) 0%, #0b111a 100%);
+  color: var(--scifi-text);
+}
+
+.book-detail-scifi .book-detail-cover img {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.book-detail-scifi .book-detail-series {
+  color: var(--scifi-accent);
+}
+
+.book-detail-scifi .book-detail-content h1 {
+  color: #fff;
+}
+
+.book-detail-scifi .book-detail-subtitle {
+  color: var(--scifi-accent-bright);
+}
+
+.book-detail-scifi
+  .book-detail-content
+  p:not(.book-detail-series):not(.book-detail-subtitle):not(.scifi-tagline) {
+  color: var(--scifi-muted);
 }
 
 /* 11. FULL ABOUT PAGE */
@@ -702,6 +954,7 @@ a:focus-visible {
 
 @media (max-width: 800px) {
   .faith-section,
+  .scifi-section,
   .about-section,
   .about-page-section {
     padding: 70px 0;
@@ -717,9 +970,20 @@ a:focus-visible {
 
   .about-inner,
   .about-page-inner,
-  .book-detail-inner {
+  .book-detail-inner,
+  .scifi-feature {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
+  }
+
+  .scifi-feature {
+    padding: 36px 26px;
+    text-align: center;
+  }
+
+  .scifi-actions,
+  .book-detail-actions {
+    justify-content: center;
   }
 
   .about-image img,
@@ -727,7 +991,8 @@ a:focus-visible {
     max-width: 280px;
   }
 
-  .book-detail-cover img {
+  .book-detail-cover img,
+  .scifi-cover {
     max-width: 240px;
   }
 
@@ -787,13 +1052,15 @@ a:focus-visible {
 
   .button,
   .book-cover,
-  .books-page-cover {
+  .books-page-cover,
+  .scifi-cover {
     transition: none;
   }
 
   .button:hover,
   .book-card > a:first-child:hover .book-cover,
-  .books-page-card > a:first-child:hover .books-page-cover {
+  .books-page-card > a:first-child:hover .books-page-cover,
+  .scifi-feature-cover a:hover .scifi-cover {
     transform: none;
   }
 }

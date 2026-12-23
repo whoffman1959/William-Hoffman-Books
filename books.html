@@ -9,11 +9,13 @@
       A descriptive title and meta description help
       readers and search engines identify this page.
     -->
-    <title>Devotional Books | William G. Hoffman</title>
+    <title>
+      Books | Christian Reflections &amp; Science Fiction | William G. Hoffman
+    </title>
 
     <meta
       name="description"
-      content="Explore Daily Reflection for the Soul, a growing collection of Christian devotional books by William G. Hoffman."
+      content="Explore Christian devotional books and military science fiction novels by William G. Hoffman."
     />
 
     <link
@@ -29,10 +31,6 @@
   <body>
     <!-- ========================================
          HEADER AND NAVIGATION
-
-         Use the same header on every page.
-         aria-current identifies the active page
-         for assistive technology.
     ========================================= -->
 
     <header class="site-header">
@@ -48,9 +46,10 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="books.html" aria-current="page">Books</a>
-          <a href="about.html">About William</a>
-          <a href="index.html#reflections">Devotional Series</a>
+          <a href="index.html#reflections">Christian Reflections</a>
+          <a href="index.html#sci-fi">Science Fiction</a>
           <a href="index.html#daily-reflections">Daily Reflections</a>
+          <a href="about.html">About William</a>
         </nav>
       </div>
     </header>
@@ -58,45 +57,40 @@
     <main>
       <!-- ========================================
            BOOKS PAGE INTRODUCTION
-
-           Each page has one primary <h1> heading.
-
-           The introduction tells visitors what
-           they will find before presenting the books.
       ========================================= -->
 
       <section class="books-page-intro">
         <div class="books-page-intro-inner">
-          <p class="section-kicker">Daily Reflection for the Soul</p>
+          <p class="section-kicker">Complete Catalog</p>
 
-          <h1>Devotional Books</h1>
+          <h1>Books by William G. Hoffman</h1>
 
           <p>
-            Explore a growing collection of Christian devotional books by
-            William G. Hoffman. Each volume offers Scripture, reflection, and
-            prayer to encourage a deeper understanding of God's Word and a
-            closer daily walk with Jesus Christ.
+            Browse both sides of William's writing: Christian devotional books
+            rooted in Scripture and prayer, and fast-paced military science
+            fiction set across contested deep-space frontiers.
           </p>
+
+          <div class="books-jump-links">
+            <a href="#devotionals" class="button reflections-button">
+              Christian Reflections
+            </a>
+
+            <a href="#sci-fi" class="button button-outline-dark">
+              Science Fiction
+            </a>
+          </div>
         </div>
       </section>
 
       <!-- ========================================
            DEVOTIONAL BOOK COLLECTION
-
-           CSS Grid controls the book layout.
-
-           Each <article> represents one book.
-           Additional books can be added by copying
-           an existing article and updating its content.
-
-           The layout will adapt to screen size through
-           media queries in styles.css.
       ========================================= -->
 
-      <section class="books-faith-section">
+      <section class="books-faith-section" id="devotionals">
         <div class="books-page-inner">
           <div class="books-group-heading">
-            <p class="section-kicker">The Collection</p>
+            <p class="section-kicker">Christian Reflections</p>
 
             <h2>Daily Reflection for the Soul</h2>
 
@@ -106,9 +100,7 @@
           </div>
 
           <div class="books-page-grid books-page-grid-three">
-            <!-- ==================================
-                 BOOK ONE: A FATHER'S LOVE
-            ================================== -->
+            <!-- BOOK ONE: A FATHER'S LOVE -->
 
             <article class="books-page-card">
               <a href="books/fathers-love.html">
@@ -132,9 +124,7 @@
               </a>
             </article>
 
-            <!-- ==================================
-                 BOOK TWO: A SON'S LOVE
-            ================================== -->
+            <!-- BOOK TWO: A SON'S LOVE -->
 
             <article class="books-page-card">
               <a href="books/sons-love.html">
@@ -156,9 +146,7 @@
               <a href="books/sons-love.html" class="book-link"> Learn More </a>
             </article>
 
-            <!-- ==================================
-                 BOOK THREE: A SPIRIT'S LOVE
-            ================================== -->
+            <!-- BOOK THREE: A SPIRIT'S LOVE -->
 
             <article class="books-page-card">
               <a href="books/spirits-love.html">
@@ -182,9 +170,7 @@
               </a>
             </article>
 
-            <!-- ==================================
-     BOOK FOUR: WALKING IN LIGHT
-================================== -->
+            <!-- BOOK FOUR: WALKING IN LIGHT -->
 
             <article class="books-page-card">
               <a
@@ -221,13 +207,68 @@
       </section>
 
       <!-- ========================================
+           SCIENCE FICTION COLLECTION
+      ========================================= -->
+
+      <section class="scifi-section" id="sci-fi">
+        <div class="books-page-inner">
+          <div class="books-group-heading">
+            <p class="scifi-kicker">Military Science Fiction</p>
+
+            <h2>Wolfe and the Enemy Unknown</h2>
+
+            <p>
+              Deep-space naval warfare, covert intelligence, and humanity's
+              fight against an unseen threat.
+            </p>
+          </div>
+
+          <article class="scifi-feature">
+            <div class="scifi-feature-cover">
+              <a href="books/espionage.html">
+                <img
+                  src="images/fiction/espionage.webp"
+                  alt="Cover of Espionage by William G. Hoffman"
+                  class="scifi-cover"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <div class="scifi-feature-content">
+              <p class="scifi-badge">Book 1 &bull; Publishing on Amazon</p>
+
+              <h3>Espionage</h3>
+
+              <p class="scifi-series-label">
+                Wolfe and the Enemy Unknown Series
+              </p>
+
+              <p class="scifi-tagline">
+                One burned recon mission. One impossible jump drive. And a
+                traitor still inside the wire.
+              </p>
+
+              <p>
+                When Lieutenant John Wolfe’s handpicked Freehold operatives are
+                ambushed behind Praetorian lines on Argon 7, he is drawn into
+                deep-space raids, desperate evacuations, and a salvage run to
+                Crossroads Station—all leading toward silent, graft-scarred
+                raiders striking Earth and Mars.
+              </p>
+
+              <div class="scifi-actions">
+                <a href="books/espionage.html" class="button scifi-button">
+                  Learn More
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================================
            CONTINUE READING
-
-           Connects visitors with the separate
-           Journey in Faith devotional blog.
-
-           External links use rel="noopener noreferrer"
-           as a security and privacy precaution.
       ========================================= -->
 
       <section class="reflections-link-section">
@@ -255,22 +296,15 @@
 
     <!-- ========================================
          FOOTER
-
-         Consistent footer navigation makes it
-         easy to move between website pages.
     ========================================= -->
 
     <footer class="site-footer">
       <div class="footer-inner">
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="index.html">Home</a>
-
           <a href="books.html">Books</a>
-
-          <a href="about.html">About William</a>
-
-          <a href="index.html#reflections">Devotional Series</a>
-
+          <a href="index.html#reflections">Christian Reflections</a>
+          <a href="index.html#sci-fi">Science Fiction</a>
           <a
             href="https://journey-in-faith.com/"
             target="_blank"
@@ -278,6 +312,7 @@
           >
             Daily Reflections
           </a>
+          <a href="about.html">About William</a>
         </nav>
 
         <p class="copyright">
